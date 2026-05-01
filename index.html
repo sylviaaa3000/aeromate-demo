@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AeroMate | AI智能运维助手终端</title>
+    <meta
+      name="description"
+      content="AeroMate 是面向航空维修与工业运维现场的一体化 AI 智能决策终端 Demo 展示页。"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header" data-elevated="false">
+      <a class="brand" href="#top" aria-label="AeroMate 首页">
+        <span class="brand-mark" aria-hidden="true">AM</span>
+        <span>AeroMate</span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#problem">问题</a>
+        <a href="#solution">能力</a>
+        <a href="#agents">Agent</a>
+        <a href="#demo">Demo</a>
+        <a href="#roadmap">路线</a>
+      </nav>
+      <a class="header-action" href="#demo">查看演示</a>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow">AI Field Decision Terminal</p>
+          <h1 id="hero-title">AeroMate</h1>
+          <p class="hero-subtitle">
+            面向航空维修、设备巡检与工业运维现场，把多模态感知、RAG 知识检索和多智能体协同压缩进一台可执行决策终端。
+          </p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#demo">运行决策 Demo</a>
+            <a class="secondary-button" href="#architecture">查看技术架构</a>
+          </div>
+          <dl class="hero-metrics" aria-label="项目关键指标">
+            <div>
+              <dt>14 天</dt>
+              <dd>完成原型到路演</dd>
+            </div>
+            <div>
+              <dt>5 Agent</dt>
+              <dd>协同判断与任务生成</dd>
+            </div>
+            <div>
+              <dt>RAG</dt>
+              <dd>手册、工卡、案例检索</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="scroll-hint" aria-hidden="true">
+          <span></span>
+        </div>
+      </section>
+
+      <section id="problem" class="section problem-section" aria-labelledby="problem-title">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="eyebrow dark">Problem Statement</p>
+            <h2 id="problem-title">现场运维最难的不是缺少信息，而是无法在压力下快速形成可信判断。</h2>
+          </div>
+          <div class="problem-grid">
+            <article class="problem-card">
+              <span class="card-index">01</span>
+              <h3>信息分散</h3>
+              <p>维修手册、工卡、历史案例、工具资源与人员资质分布在不同系统，现场检索成本高。</p>
+            </article>
+            <article class="problem-card">
+              <span class="card-index">02</span>
+              <h3>决策依赖经验</h3>
+              <p>复杂故障需要资深工程师判断，年轻人员难以稳定输出标准化、可追溯的处理方案。</p>
+            </article>
+            <article class="problem-card">
+              <span class="card-index">03</span>
+              <h3>AI 难以落地</h3>
+              <p>通用大模型停留在软件问答层，缺少与现场输入、规章约束、资源状态和执行任务的闭环。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="solution" class="section solution-section" aria-labelledby="solution-title">
+        <div class="section-inner two-column">
+          <div>
+            <p class="eyebrow dark">Product Positioning</p>
+            <h2 id="solution-title">从“问答工具”升级为嵌入真实流程的智能决策终端。</h2>
+            <p class="section-copy">
+              AeroMate 面向一线维修与运维人员，提供从现场输入到结构化任务输出的完整路径。它不是替代工程师，而是在高压、复杂、信息不完整的现场中，把规则、经验与资源约束组织成可执行建议。
+            </p>
+          </div>
+          <div class="terminal-visual" aria-label="AeroMate 终端界面示意">
+            <div class="terminal-topbar">
+              <span></span>
+              <span></span>
+              <span></span>
+              <strong>AM-FieldOps</strong>
+            </div>
+            <div class="terminal-screen">
+              <div class="scan-panel">
+                <div class="scan-grid" aria-hidden="true"></div>
+                <div class="scan-target">
+                  <span>APU BAY</span>
+                </div>
+              </div>
+              <div class="terminal-lines">
+                <p><span>输入</span> 现场图片 + 语音描述</p>
+                <p><span>识别</span> 油渗漏 / 管路接头 / A 检时限</p>
+                <p><span>检索</span> AMM 49-xx / 工卡 / 历史案例</p>
+                <p><span>输出</span> 检查任务 + 风险等级 + 工具资源</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section loop-section" aria-labelledby="loop-title">
+        <div class="section-inner">
+          <div class="section-heading compact">
+            <p class="eyebrow dark">Closed Loop</p>
+            <h2 id="loop-title">感知、理解、决策、执行，一条面向现场的 AI 运维闭环。</h2>
+          </div>
+          <div class="loop-grid">
+            <article>
+              <div class="loop-icon">01</div>
+              <h3>感知</h3>
+              <p>文本、语音、现场拍照与传感器数据统一进入任务上下文。</p>
+            </article>
+            <article>
+              <div class="loop-icon">02</div>
+              <h3>理解</h3>
+              <p>识别部件、故障类型、运行场景、时限要求与适用规章。</p>
+            </article>
+            <article>
+              <div class="loop-icon">03</div>
+              <h3>决策</h3>
+              <p>结合 RAG、规则约束、资源条件和风险矩阵形成处置建议。</p>
+            </article>
+            <article>
+              <div class="loop-icon">04</div>
+              <h3>执行</h3>
+              <p>生成任务表、人员分工、工具清单、耗时估计和风险提示。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="agents" class="section agent-section" aria-labelledby="agents-title">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="eyebrow dark">Multi-Agent System</p>
+            <h2 id="agents-title">五个专用 Agent 把复杂故障转成可执行任务。</h2>
+          </div>
+          <div class="agent-layout">
+            <div class="agent-tabs" role="tablist" aria-label="Agent 列表">
+              <button class="agent-tab is-active" type="button" role="tab" aria-selected="true" data-agent="fault">
+                故障识别
+              </button>
+              <button class="agent-tab" type="button" role="tab" aria-selected="false" data-agent="rule">
+                规则检索
+              </button>
+              <button class="agent-tab" type="button" role="tab" aria-selected="false" data-agent="resource">
+                资源评估
+              </button>
+              <button class="agent-tab" type="button" role="tab" aria-selected="false" data-agent="risk">
+                风险判断
+              </button>
+              <button class="agent-tab" type="button" role="tab" aria-selected="false" data-agent="task">
+                任务生成
+              </button>
+            </div>
+            <article class="agent-detail" aria-live="polite">
+              <p class="agent-label" id="agentLabel">Fault Recognition Agent</p>
+              <h3 id="agentTitle">故障识别 Agent</h3>
+              <p id="agentText">
+                从文本、语音和图片中抽取部件、故障现象、严重程度和环境条件，形成后续检索与判断的结构化输入。
+              </p>
+              <ul id="agentList">
+                <li>部件定位：APU、液压管路、航电舱、起落架等</li>
+                <li>异常识别：裂纹、渗漏、磨损、过热、松脱</li>
+                <li>上下文抽取：航班时限、天气、停场窗口、人员资质</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="demo" class="section demo-section" aria-labelledby="demo-title">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="eyebrow dark">Interactive Demo</p>
+            <h2 id="demo-title">选择一个现场场景，查看 AeroMate 的结构化决策输出。</h2>
+          </div>
+          <div class="demo-shell">
+            <div class="scenario-panel">
+              <div class="scenario-heading">
+                <h3>现场输入</h3>
+                <span id="scenarioStatus">已选择：APU 舱油渗漏</span>
+              </div>
+              <div class="scenario-buttons" aria-label="场景选择">
+                <button class="scenario-button is-active" type="button" data-scenario="apu">APU 舱油渗漏</button>
+                <button class="scenario-button" type="button" data-scenario="hydraulic">液压管路磨损</button>
+                <button class="scenario-button" type="button" data-scenario="sensor">传感器告警漂移</button>
+              </div>
+              <div class="input-card">
+                <p class="input-label">多模态识别结果</p>
+                <div id="scenarioInput" class="input-text">
+                  图片识别到 APU 舱右侧管路接头附近存在油迹；语音描述为“短停检查发现轻微渗漏，下一航段 2 小时后推出”。
+                </div>
+              </div>
+              <div class="rag-strip">
+                <span>AMM 49-11</span>
+                <span>工卡 A-Check</span>
+                <span>案例库 #2048</span>
+              </div>
+            </div>
+            <div class="decision-panel">
+              <div class="decision-header">
+                <div>
+                  <h3>标准任务表</h3>
+                  <p id="decisionSummary">建议优先完成泄漏源确认，并评估是否触发放行限制。</p>
+                </div>
+                <button class="icon-button" type="button" id="downloadCsv" aria-label="下载任务表 CSV">
+                  <span aria-hidden="true">↓</span>
+                </button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>任务</th>
+                      <th>优先级</th>
+                      <th>人员</th>
+                      <th>工具</th>
+                      <th>耗时</th>
+                      <th>风险</th>
+                    </tr>
+                  </thead>
+                  <tbody id="decisionRows"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="architecture" class="section architecture-section" aria-labelledby="architecture-title">
+        <div class="section-inner">
+          <div class="section-heading compact">
+            <p class="eyebrow dark">Technical Architecture</p>
+            <h2 id="architecture-title">从 Web 原型平滑迁移到边缘 AI 终端。</h2>
+          </div>
+          <div class="architecture-map">
+            <div class="arch-layer">
+              <span>感知层</span>
+              <p>摄像头、语音、传感器、人工文本输入</p>
+            </div>
+            <div class="arch-connector" aria-hidden="true"></div>
+            <div class="arch-layer">
+              <span>知识层</span>
+              <p>维修手册、工卡、案例库、Embedding、ChromaDB</p>
+            </div>
+            <div class="arch-connector" aria-hidden="true"></div>
+            <div class="arch-layer">
+              <span>推理层</span>
+              <p>LLM、多 Agent 协作、Prompt 约束、规则校验</p>
+            </div>
+            <div class="arch-connector" aria-hidden="true"></div>
+            <div class="arch-layer">
+              <span>交互层</span>
+              <p>Streamlit/Web 原型、移动端、Jetson/树莓派/平板终端</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="roadmap" class="section roadmap-section" aria-labelledby="roadmap-title">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="eyebrow dark">14-Day Build Plan</p>
+            <h2 id="roadmap-title">两周内交付一个可演示、可讲清、可继续硬件化的项目原型。</h2>
+          </div>
+          <div class="timeline">
+            <article>
+              <span>Day 1-3</span>
+              <h3>场景定义与产品设计</h3>
+              <p>明确目标场景、输入输出、用户流程和演示故事线。</p>
+            </article>
+            <article>
+              <span>Day 4-7</span>
+              <h3>RAG 与多 Agent 搭建</h3>
+              <p>完成知识库导入、向量检索、Agent 协作与结构化输出。</p>
+            </article>
+            <article>
+              <span>Day 8-11</span>
+              <h3>现场输入与终端接入</h3>
+              <p>接入摄像头或语音输入，模拟边缘设备的现场交互。</p>
+            </article>
+            <article>
+              <span>Day 12-14</span>
+              <h3>Demo 优化与路演展示</h3>
+              <p>完善界面、案例、风险提示、商业价值和演示脚本。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section value-section" aria-labelledby="value-title">
+        <div class="section-inner value-grid">
+          <div>
+            <p class="eyebrow dark">Business Potential</p>
+            <h2 id="value-title">从教学实训切入，走向行业级现场决策终端平台。</h2>
+          </div>
+          <div class="value-list">
+            <article>
+              <span>短期</span>
+              <p>航空维修与工业运维教学实训系统。</p>
+            </article>
+            <article>
+              <span>中期</span>
+              <p>进入维修基地、设备巡检、能源与制造运维场景。</p>
+            </article>
+            <article>
+              <span>长期</span>
+              <p>沉淀行业知识、任务数据和终端网络，形成平台化能力。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="section-inner footer-inner">
+        <span>AeroMate Demo Project</span>
+        <span>AI for real-world field operations</span>
+      </div>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
